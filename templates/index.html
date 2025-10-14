@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Absensi - Palma Progress Shipyard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <h1>Aplikasi Absensi Palma Progress Shipyard</h1>
+                    <p class="subtitle">Versi Beta 01: Karyawan Basic - Web Version</p>
+                </div>
+                <div class="user-menu">
+                    <span class="user-name">👤 {{ user_name }}</span>
+                    <a href="{{ url_for('history') }}" class="btn-history">📊 History</a>
+                    {% if session.role == 'admin' %}
+                    <a href="{{ url_for('admin_users') }}" class="btn-admin">👥 Admin Panel</a>
+                    {% endif %}
+                    <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="card">
+            <h2>📁 Import Data</h2>
+            <div class="upload-area" id="uploadArea">
+                <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                <div class="upload-content">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Klik atau drag & drop file CSV/Excel di sini</p>
+                    <span class="file-types">CSV, XLSX, XLS (Max 16MB)</span>
+                </div>
+            </div>
+            <div class="file-info" id="fileInfo" style="display: none;">
+                <span id="fileName"></span>
+                <button class="btn-text" onclick="clearFile()">Hapus</button>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section class="card">
+            <h2>⚙️ Pengaturan</h2>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label for="tipeKode">Tipe Kode Default</label>
+                    <select id="tipeKode" class="select-input">
+                        <option value="NP">NP - Normal Pagi (Senin-Kamis)</option>
+                        <option value="NJP">NJP - Normal Jumat Pagi</option>
+                        <option value="LP">LP - Libur Pagi (Weekend)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>No Break Options</label>
+                    <div class="checkbox-group" id="noBreakOptions">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="noBreak1" value="1">
+                            <span>No Break 1 jam</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-primary" onclick="processData()" id="btnProcess" disabled>
+                🔄 Proses Data
+            </button>
+            <button class="btn btn-secondary" onclick="downloadTemplate()">
+                📋 Download Template
+            </button>
+        </div>
+
+        <!-- Status -->
+        <div class="status" id="status" style="display: none;">
+            <span id="statusText"></span>
+        </div>
+
+        <!-- Results Table -->
+        <section class="card" id="resultsSection" style="display: none;">
+            <div class="table-header">
+                <h2>📊 Hasil Pemrosesan</h2>
+                <div class="table-actions">
+                    <button class="btn btn-success" onclick="saveToDatabase()">
+                        💾 Simpan ke Database
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportToCSV()">
+                        📤 Export CSV
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Jam Masuk</th>
+                            <th>Jam Keluar</th>
+                            <th>Tipe Kode</th>
+                            <th>No Break</th>
+                            <th>Kode Angka</th>
+                            <th>Kode Tilde</th>
+                            <th>Basic</th>
+                            <th>Lembur 1.5</th>
+                            <th>Lembur 2</th>
+                            <th>Lembur 3</th>
+                            <th>Lembur 4</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <span id="rowCount"></span>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made by Alzi</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Memproses data...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
