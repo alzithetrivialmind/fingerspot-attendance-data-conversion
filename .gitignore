@@ -1,60 +1,57 @@
-# Python
+# Ignore Python cache
 __pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-env/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore local virtualenvs
+.venv/
 venv/
 ENV/
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
 
-# Flask
-instance/
-.webassets-cache
+# Ignore SQLite database and uploaded raw files
+absensi_advanced.db
+uploads/
 
-# Database
-*.db
-*.sqlite
-*.sqlite3
+# Ignore desktop (Tkinter) app and tools
+absensi_advanced.py
+view_database.py
+migrate_database.py
 
-# Uploads
-uploads/*
-!uploads/.gitkeep
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-
-# Logs
-*.log
-
-# Environment
-.env
-.env.local
-
-# CSV
+# Ignore sample/test data files
 *.csv
+*.xlsx
+*.xls
+Data RAW - Sheet1.csv
+contoh_data*.csv
+contoh data.csv
+Roni.csv
+Ruslan.csv
+Yono*.csv
+Ferdi*.csv
 
-# CSV output files (keep templates)
-output.csv
-*_export_*.csv
+# Ignore PDFs, large images not needed for web app
+*.pdf
+Browse Data.jpg
+Database structure_Page1.jpg
+Database structure_Page2.jpg
+Database structure.pdf
+
+# Keep only these for web-based app
+!app.py
+!requirements.txt
+!templates/
+!templates/**
+!static/
+!static/**
+!README.md
+!README_WEB.md
+!QUICK_START_WEB.md
+!ADMIN_PANEL_GUIDE.md
+!HISTORY_FEATURE_GUIDE.md
+!LOGIN_GUIDE.md
+!DATABASE_DOCUMENTATION.md
+!CHANGELOG.md
+!RELEASE_NOTES_V2.md
+!WORKFLOW_V2_GUIDE.md
 

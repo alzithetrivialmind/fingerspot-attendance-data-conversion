@@ -3,287 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>History - Aplikasi Absensi</title>
+    <title>History Data Absensi</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 32px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .stat-card {
-            background: var(--bg-secondary);
-            padding: 20px;
-            border-radius: var(--radius);
-            border: 1px solid var(--border);
-        }
-
-        .stat-value {
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: var(--text-secondary);
-        }
-
-        .filter-section {
-            background: var(--bg-secondary);
-            padding: 16px;
-            border-radius: var(--radius);
-            margin-bottom: 24px;
-        }
-
-        .filter-group {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .search-input {
-            flex: 1;
-            min-width: 200px;
-            padding: 10px 14px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            font-size: 14px;
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .btn-filter {
-            padding: 10px 20px;
-            background: var(--primary);
-            color: var(--text-primary);
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-filter:hover {
-            background: var(--primary-dark);
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 60px 20px;
-            color: var(--text-secondary);
-        }
-
-        .empty-state svg {
-            width: 64px;
-            height: 64px;
-            margin-bottom: 16px;
-            opacity: 0.5;
-        }
-
-        .empty-state h3 {
-            font-size: 18px;
-            color: var(--text-primary);
-            margin-bottom: 8px;
-        }
-
-        .empty-state p {
-            font-size: 14px;
-        }
-
-        @media (max-width: 768px) {
-            .history-header {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .filter-group {
-                flex-direction: column;
-            }
-
-            .search-input {
-                width: 100%;
-            }
-        }
-    </style>
 </head>
 <body>
     <div class="container">
-        <div class="history-header">
-            <div>
-                <h1>📊 History Data Absensi</h1>
-                <p class="subtitle">{{ 'Semua data yang diproses' if is_admin else 'Data yang Anda proses' }}</p>
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <h1>History Data Absensi</h1>
+                    <p class="subtitle">Riwayat semua file yang pernah diproses</p>
+                </div>
+                <div class="user-menu">
+                     <a href="{{ url_for('index') }}" class="btn-history">← Kembali ke Halaman Utama</a>
+                </div>
             </div>
-            <div style="display: flex; gap: 12px;">
-                <a href="{{ url_for('index') }}" class="btn-back">← Kembali</a>
-                <a href="{{ url_for('export_history') }}" class="btn btn-secondary">📤 Export Semua</a>
-            </div>
-        </div>
+        </header>
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="status {{ 'error' if category == 'error' else '' }}" style="display: block; margin-bottom: 24px;">
-                        <span>{{ message }}</span>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <!-- Statistics -->
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-value">{{ total_records }}</div>
-                <div class="stat-label">Total Records</div>
-            </div>
-            {% if is_admin %}
-            <div class="stat-card">
-                <div class="stat-value">{{ total_users }}</div>
-                <div class="stat-label">Total Users</div>
-            </div>
-            {% endif %}
-        </div>
-
-        <!-- Filter Section -->
-        <div class="filter-section">
-            <div class="filter-group">
-                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Cari nama karyawan...">
-                <button class="btn-filter" onclick="filterTable()">Cari</button>
-                <button class="btn btn-secondary" onclick="clearFilter()">Reset</button>
-            </div>
-        </div>
-
-        {% if records %}
+        <!-- History Files Table -->
         <section class="card">
             <div class="table-container">
-                <table class="data-table" id="historyTable">
+                <table class="data-table">
                     <thead>
                         <tr>
-                            {% if is_admin %}<th>User</th>{% endif %}
-                            <th>Nama</th>
-                            <th>Jam Masuk</th>
-                            <th>Jam Keluar</th>
-                            <th>Tipe</th>
-                            <th>No Break</th>
-                            <th>Kode</th>
-                            <th>Kode Tilde</th>
-                            <th>Basic</th>
-                            <th>L1.5</th>
-                            <th>L2</th>
-                            <th>L3</th>
-                            <th>L4</th>
-                            <th>Tanggal</th>
+                            <th>Nama File Asli</th>
+                            <th>Rentang Tanggal Data</th>
+                            <th>Jumlah Record</th>
+                            {% if is_admin %}
+                            <th>Diproses Oleh</th>
+                            {% endif %}
+                            <th>Tanggal Proses</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {% for record in records %}
+                        {% for file in files %}
                         <tr>
-                            {% if is_admin %}<td><strong>{{ record[1] }}</strong></td>{% endif %}
-                            <td>{{ record[2] }}</td>
-                            <td>{{ record[3] }}</td>
-                            <td>{{ record[4] }}</td>
-                            <td><span class="badge">{{ record[5] }}</span></td>
-                            <td>{{ record[6] if record[6] > 0 else 'Tidak' }}</td>
-                            <td>{{ record[7] }}</td>
-                            <td><strong>{{ record[8] }}</strong></td>
-                            <td>{{ "%.2f"|format(record[9]) }}</td>
-                            <td>{{ "%.2f"|format(record[10]) }}</td>
-                            <td>{{ "%.2f"|format(record[11]) }}</td>
-                            <td>{{ "%.2f"|format(record[12]) }}</td>
-                            <td>{{ "%.2f"|format(record[13]) }}</td>
-                            <td>{{ record[14][:16] if record[14] else '-' }}</td>
+                            <td><strong>{{ 'Absensi ' ~ (file['employee_name'] or '') }}</strong><br><small style="color:var(--text-secondary)">{{ file['original_filename'] }}</small></td>
+                            <td>{{ file['start_date'] or '-' }} - {{ file['end_date'] or '-' }}</td>
+                            <td>{{ file['record_count'] }} baris</td>
+                            {% if is_admin %}
+                            <td>{{ file['username'] }}</td>
+                            {% endif %}
+                            <td>{{ file['processed_at']|utc7 }}</td>
                             <td>
-                                <form method="POST" action="{{ url_for('delete_history_record', record_id=record[0]) }}" style="display: inline;" onsubmit="return confirm('Yakin ingin menghapus record ini?')">
-                                    <button type="submit" class="btn-action btn-delete">Hapus</button>
-                                </form>
+                                <div class="action-buttons">
+                                    <a href="{{ url_for('history_detail', file_id=file['id']) }}" class="btn btn-primary btn-sm">Detail</a>
+                                    <a href="{{ url_for('download_original_file', file_id=file['id']) }}" class="btn btn-secondary btn-sm">Download</a>
+                                    <form method="POST" action="{{ url_for('delete_history_file', file_id=file['id']) }}" style="display:inline;" onsubmit="return confirm('Hapus history file ini beserta semua datanya?')">
+                                        <button type="submit" class="btn btn-secondary btn-sm">Hapus</button>
+                                    </form>
+                                </div>
                             </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 40px;">Belum ada history file yang diproses.</td>
                         </tr>
                         {% endfor %}
                     </tbody>
                 </table>
             </div>
-            <div class="table-footer">
-                <span id="recordCount">Menampilkan {{ records|length }} records</span>
-            </div>
         </section>
-        {% else %}
-        <section class="card">
-            <div class="empty-state">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                </svg>
-                <h3>Belum Ada Data</h3>
-                <p>Anda belum memproses data apapun. Upload dan proses data untuk melihat history.</p>
-                <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top: 20px; display: inline-block;">
-                    Upload Data
-                </a>
-            </div>
-        </section>
-        {% endif %}
     </div>
-
-    <script>
-        function filterTable() {
-            const input = document.getElementById('searchInput');
-            const filter = input.value.toLowerCase();
-            const table = document.getElementById('historyTable');
-            const tbody = table.getElementsByTagName('tbody')[0];
-            const rows = tbody.getElementsByTagName('tr');
-            let visibleCount = 0;
-
-            for (let i = 0; i < rows.length; i++) {
-                const row = rows[i];
-                const cells = row.getElementsByTagName('td');
-                let found = false;
-
-                for (let j = 0; j < cells.length; j++) {
-                    const cell = cells[j];
-                    if (cell.textContent.toLowerCase().indexOf(filter) > -1) {
-                        found = true;
-                        break;
-                    }
-                }
-
-                if (found) {
-                    row.style.display = '';
-                    visibleCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            }
-
-            document.getElementById('recordCount').textContent = `Menampilkan ${visibleCount} records`;
-        }
-
-        function clearFilter() {
-            document.getElementById('searchInput').value = '';
-            filterTable();
-        }
-
-        // Filter on Enter key
-        document.getElementById('searchInput').addEventListener('keyup', function(event) {
-            if (event.key === 'Enter') {
-                filterTable();
-            }
-        });
-    </script>
 </body>
 </html>
 

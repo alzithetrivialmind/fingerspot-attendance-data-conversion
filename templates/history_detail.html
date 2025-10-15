@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail History Absensi - {{ file_info['employee_name'] or file_info['original_filename'] }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div>
+                    <h1>Detail History File</h1>
+                    <p class="subtitle">File: <strong>{{ file_info['original_filename'] }}</strong> | Diproses oleh: <strong>{{ file_info['username'] }}</strong> pada <strong>{{ file_info['processed_at']|utc7 }}</strong></p>
+                </div>
+                <div class="user-menu">
+                    <a href="{{ url_for('history') }}" class="btn-history">← Kembali ke History</a>
+                    <a href="{{ url_for('download_original_file', file_id=file_info['id']) }}" class="btn btn-secondary">📄 Download File Asli</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>{{ file_info['record_count'] }}</h3>
+                <p>Total Records</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ file_info['start_date'] or '-' }}</h3>
+                <p>Tanggal Mulai</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ file_info['end_date'] or '-' }}</h3>
+                <p>Tanggal Selesai</p>
+            </div>
+        </section>
+
+        <!-- Results Table -->
+        <section class="card">
+            <div class="table-header">
+                <h2>📊 Detail Data Absensi</h2>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Jam Masuk</th>
+                            <th>Jam Keluar</th>
+                            <th>Tipe Kode</th>
+                            <th>No Break</th>
+                            <th>Kode Angka</th>
+                            <th>Kode Tilde</th>
+                            <th>Basic</th>
+                            <th>L1.5</th>
+                            <th>L2</th>
+                            <th>L3</th>
+                            <th>L4</th>
+                            <th>Tanggal Proses</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record['nama'] }}</td>
+                            <td>{{ record['jam_masuk'] }}</td>
+                            <td>{{ record['jam_keluar'] }}</td>
+                            <td><span class="badge">{{ record['tipe_kode'] }}</span></td>
+                            <td>{{ record['no_break'] }}</td>
+                            <td>{{ record['kode_angka'] }}</td>
+                            <td><strong>{{ record['kode_tilde'] }}</strong></td>
+                            <td>{{ (record['basic'] or 0) | float | round(2) }}</td>
+                            <td>{{ (record['lembur_1_5'] or 0) | float | round(2) }}</td>
+                            <td>{{ (record['lembur_2'] or 0) | float | round(2) }}</td>
+                            <td>{{ (record['lembur_3'] or 0) | float | round(2) }}</td>
+                            <td>{{ (record['lembur_4'] or 0) | float | round(2) }}</td>
+                            <td>{{ record['created_at'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

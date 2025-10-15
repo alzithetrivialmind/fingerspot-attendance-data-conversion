@@ -47,30 +47,6 @@
             </div>
         </section>
 
-        <!-- Settings Section -->
-        <section class="card">
-            <h2>⚙️ Pengaturan</h2>
-            <div class="settings-grid">
-                <div class="setting-item">
-                    <label for="tipeKode">Tipe Kode Default</label>
-                    <select id="tipeKode" class="select-input">
-                        <option value="NP">NP - Normal Pagi (Senin-Kamis)</option>
-                        <option value="NJP">NJP - Normal Jumat Pagi</option>
-                        <option value="LP">LP - Libur Pagi (Weekend)</option>
-                    </select>
-                </div>
-                <div class="setting-item">
-                    <label>No Break Options</label>
-                    <div class="checkbox-group" id="noBreakOptions">
-                        <label class="checkbox-label">
-                            <input type="checkbox" id="noBreak1" value="1">
-                            <span>No Break 1 jam</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- Actions -->
         <div class="actions">
             <button class="btn btn-primary" onclick="processData()" id="btnProcess" disabled>
@@ -95,7 +71,7 @@
                         💾 Simpan ke Database
                     </button>
                     <button class="btn btn-secondary" onclick="exportToCSV()">
-                        📤 Export CSV
+                        📤 Export Excel
                     </button>
                 </div>
             </div>
@@ -103,18 +79,15 @@
                 <table class="data-table" id="resultsTable">
                     <thead>
                         <tr>
+                            <th>Tanggal</th>
+                            <th>Hari</th>
                             <th>Nama</th>
                             <th>Jam Masuk</th>
                             <th>Jam Keluar</th>
                             <th>Tipe Kode</th>
-                            <th>No Break</th>
                             <th>Kode Angka</th>
                             <th>Kode Tilde</th>
-                            <th>Basic</th>
-                            <th>Lembur 1.5</th>
-                            <th>Lembur 2</th>
-                            <th>Lembur 3</th>
-                            <th>Lembur 4</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody id="resultsBody">
